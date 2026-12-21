@@ -1,10 +1,5 @@
 # Changelog
 
-## [Unreleased]
-
-### Fixed
-- **The Withdraw key works again.** MCLabs now wants the chem in quotes, so the key sends `/ch withdraw "whearootinide|3-3-3"`.
-
 ## [1.18.2] - 2026-12-20
 
 ### Added
@@ -14,6 +9,9 @@
 - **It shows where your time goes.** After each checkpoint you see how that section compared with your fastest ever, in gold when it's a new fastest. The finish names your biggest loss, and standing at a start pad shows the section your best run has the most to gain in. Fastest sections are kept from every run, including the ones you abandon.
 - **A sound at each checkpoint**, high when you're ahead of your best and low when you're behind. **Checkpoint Sound** in the HUD editor turns it off.
 - **Practice mode never counts.** Runs with `/clarkour practice` on are shown but not saved, and the widget says so. Disconnecting or leaving the parkour world drops the run you're on.
+
+### Fixed
+- **The Withdraw key works again.** MCLabs now wants the chem in quotes, so the key sends `/ch withdraw "whearootinide|3-3-3"`.
 
 ## [1.18.1] - 2026-10-10
 
