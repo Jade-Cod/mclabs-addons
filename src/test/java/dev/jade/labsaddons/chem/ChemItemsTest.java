@@ -22,10 +22,10 @@ public class ChemItemsTest {
 	@Test
 	public void testWithdrawArg() {
 		ChemItems.ChemKey keyWithPurity = new ChemItems.ChemKey("chowartusite", "2-2-2");
-		assertEquals("chowartusite|2-2-2", ChemItems.withdrawArg(keyWithPurity));
+		assertEquals("\"chowartusite|2-2-2\"", ChemItems.withdrawArg(keyWithPurity));
 
 		ChemItems.ChemKey keyNoPurity = new ChemItems.ChemKey("wheatium", "");
-		assertEquals("wheatium|0-0-0", ChemItems.withdrawArg(keyNoPurity));
+		assertEquals("\"wheatium|0-0-0\"", ChemItems.withdrawArg(keyNoPurity));
 	}
 
 	@Test
