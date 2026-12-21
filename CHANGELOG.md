@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- **The Withdraw key works again.** MCLabs now wants the chem in quotes, so the key sends `/ch withdraw "whearootinide|3-3-3"`.
+
 ## [1.18.2] - 2026-12-20
 
 ### Added
