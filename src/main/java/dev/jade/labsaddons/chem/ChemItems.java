@@ -89,9 +89,9 @@ public final class ChemItems {
 		return totals;
 	}
 
-	/** The {@code /ch withdraw} argument: "chem|s-v-p" with purity, else "chem|0-0-0". */
+	/** The {@code /ch withdraw} argument, quotes included (the server rejects it bare): "chem|s-v-p", or "chem|0-0-0" with no purity. */
 	public static String withdrawArg(ChemKey key) {
-		return key.purity().isEmpty() ? key.chem() + "|0-0-0" : key.chem() + "|" + key.purity();
+		return "\"" + key.chem() + "|" + (key.purity().isEmpty() ? "0-0-0" : key.purity()) + "\"";
 	}
 
 	/** A display label like "Chowartusite-2-2-2" (or "Chowartusite" with no purity). */
