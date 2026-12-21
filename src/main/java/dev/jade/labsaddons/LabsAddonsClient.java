@@ -27,6 +27,8 @@ import dev.jade.labsaddons.carnage.CarnageHudObject;
 import dev.jade.labsaddons.carnage.CarnageKillTracker;
 import dev.jade.labsaddons.carnage.CarnageReader;
 import dev.jade.labsaddons.carnage.CarnageTracker;
+import dev.jade.labsaddons.clarkour.ClarkourHudObject;
+import dev.jade.labsaddons.clarkour.ClarkourTracker;
 import dev.jade.labsaddons.bounty.BountyTracker;
 import dev.jade.labsaddons.bounty.SunkenTreasureReader;
 import dev.jade.labsaddons.bounty.SunkenTreasureTracker;
@@ -100,9 +102,11 @@ import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import dev.jade.labsaddons.mixin.KeyMappingCategoryAccessor;
+import dev.jade.labsaddons.mixin.TextDisplayInvoker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
 import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.network.chat.Component;
@@ -197,6 +201,14 @@ public class LabsAddonsClient implements ClientModInitializer {
 		CooldownHudObject.addSource(McmmoCooldownTracker.source());
 		McmmoCooldownTracker.setHeldToolResolver(LabsAddonsClient::heldTool);
 		CooldownHudObject.addSource(PitItemCooldownTracker.source());
+		ClarkourHudObject clarkour = new ClarkourHudObject();
+		HudObjects.register(clarkour);
+		ClarkourTracker.setSplitListener(clarkour::playSplitSound);
+		ClarkourTracker.setCourseResolver(LabsAddonsClient::clarkourCourse);
+		ClarkourTracker.setWorldResolver(() -> {
+			var world = Minecraft.getInstance().level;
+			return world == null ? null : world.dimension().identifier().toString();
+		});
 
 		// Track boosters, mini-events, and the Pit from chat/system announcements.
 		// Actionbar (overlay) text is captured in HudMixin instead: servers
@@ -354,6 +366,7 @@ public class LabsAddonsClient implements ClientModInitializer {
 				RentalReader.tick(client.player == null ? null : client.player.getInventory());
 			}
 			RaidMineHologramReader.tick(client);
+			ClarkourTracker.tick(System.currentTimeMillis());
 			// Live "Kill <mob>" progress: no chat line announces a Pit kill, so deaths
 			// are read straight off the world and matched against the mobs we hit.
 			if (client.level != null && McLabsSession.isActive() && MasteryKillTracker.tick(client.level)) {
@@ -566,6 +579,35 @@ public class LabsAddonsClient implements ClientModInitializer {
 				net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(held.getItem()).toString());
 	}
 
+	/**
+	 * The Clarkour course whose start hologram is nearest, if one is close. Each hologram
+	 * floats a block above its start pad, and neighbouring courses' are ~40 blocks off.
+	 */
+	private static ClarkourTracker.Course clarkourCourse() {
+		Minecraft client = Minecraft.getInstance();
+		if (client.level == null || client.player == null || !McLabsSession.isActive()) {
+			return null;
+		}
+		ClarkourTracker.Course nearest = null;
+		double nearestSq = CLARKOUR_HOLOGRAM_RANGE * CLARKOUR_HOLOGRAM_RANGE;
+		for (Entity entity : client.level.entitiesForRendering()) {
+			if (!(entity instanceof Display.TextDisplay display)) {
+				continue;
+			}
+			double sq = entity.distanceToSqr(client.player);
+			ClarkourTracker.Course course = sq <= nearestSq
+					? ClarkourTracker.courseFromHologram(
+							((TextDisplayInvoker) display).labsaddons$getText().getString(), selfName()) : null;
+			if (course != null) {
+				nearest = course;
+				nearestSq = sq;
+			}
+		}
+		return nearest;
+	}
+
+	private static final double CLARKOUR_HOLOGRAM_RANGE = 4.0;
+
 	/** The local player's name, used to tell whether a chat-reaction win was ours. */
 	private static String selfName() {
 		var player = Minecraft.getInstance().player;
@@ -603,6 +645,7 @@ public class LabsAddonsClient implements ClientModInitializer {
 		// The inventory the capture diffs against is about to be swapped out.
 		ChemtainerDepositCapture.cancel();
 		CasinoBoards.releaseAll();
+		ClarkourTracker.reset();
 	}
 
 	/** Whether the last tick had a container open, to notice one closing to no screen. */
@@ -648,6 +691,8 @@ public class LabsAddonsClient implements ClientModInitializer {
 		// reads off has arrived.
 		if (McLabsSession.isActive()) {
 			dispatchCasinoChat(text);
+			// Gated for the same reason: a finish line writes a best time into the config.
+			ClarkourTracker.onChat(text, System.currentTimeMillis());
 		}
 		if (MasteryChatTracker.onMessage(text)) {
 			// A chat reaction moved an active challenge; keep it across a restart.

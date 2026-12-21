@@ -205,6 +205,19 @@ public class LabsAddonsConfig {
 	@Section(ConfigSection.STATE)
 	public long carnageFreeSoulsClaimedMs = 0L;
 
+	// --- Clarkour (best run per course, for the progress widget's splits) ---
+	/** Draw the Clarkour widget as a LiveSplit-style list of splits instead of a bar. */
+	@Section(ConfigSection.PROFILE)
+	public boolean clarkourSplitsLayout = false;
+	@Section(ConfigSection.STATE)
+	public java.util.List<dev.jade.labsaddons.clarkour.ClarkourTracker.Best> clarkourBests = new java.util.ArrayList<>();
+	/** The fastest each section has been done, abandoned runs included. */
+	@Section(ConfigSection.STATE)
+	public java.util.List<dev.jade.labsaddons.clarkour.ClarkourTracker.Sections> clarkourSections = new java.util.ArrayList<>();
+	/** A note at each checkpoint: high when you're ahead of your best, low when you're behind. */
+	@Section(ConfigSection.PROFILE)
+	public boolean clarkourSound = true;
+
 	// --- Mastery challenges (progress widget) ---
 	/** Last known board, restored on launch so chat reactions count before the first /mastery. */
 	@Section(ConfigSection.STATE)
@@ -513,6 +526,18 @@ public class LabsAddonsConfig {
 		clean.carnageHunt = this.carnageHunt;
 		clean.carnageBooster = this.carnageBooster;
 		clean.carnageFreeSoulsClaimedMs = Math.max(0L, this.carnageFreeSoulsClaimedMs);
+		clean.clarkourSplitsLayout = this.clarkourSplitsLayout;
+		clean.clarkourSound = this.clarkourSound;
+		if (this.clarkourBests != null) {
+			// A best whose splits go backwards would put the ghost somewhere meaningless.
+			// Shared with the save, so what's written is exactly what loads back.
+			this.clarkourBests.stream().filter(dev.jade.labsaddons.clarkour.ClarkourTracker::isSane)
+					.forEach(clean.clarkourBests::add);
+		}
+		if (this.clarkourSections != null) {
+			this.clarkourSections.stream().filter(dev.jade.labsaddons.clarkour.ClarkourTracker::isSane)
+					.forEach(clean.clarkourSections::add);
+		}
 		if (this.prestigeChems != null) {
 			for (dev.jade.labsaddons.prestige.PrestigeChemEntry entry : this.prestigeChems) {
 				// A nameless chem can never be matched by a sale; a non-positive target

@@ -27,4 +27,21 @@ public class TimeFormatTest {
 	public void preciseClampsNegativeToZero() {
 		assertEquals("0.0", TimeFormat.precise(-500L));
 	}
+
+	@Test
+	public void clockReadsLikeClarkoursTimes() {
+		assertEquals("00:49.46", TimeFormat.clock(49_468L));
+		assertEquals("04:10.64", TimeFormat.clock(250_640L));
+		assertEquals("00:00.00", TimeFormat.clock(-5L));
+	}
+
+	@Test
+	public void deltaIsSignedAndGrowsMinutesPastSixtySeconds() {
+		assertEquals("-0.84", TimeFormat.delta(-840L));
+		assertEquals("+1.37", TimeFormat.delta(1_370L));
+		assertEquals("+0.00", TimeFormat.delta(0L));
+		assertEquals("+0.00", TimeFormat.delta(-9L));
+		assertEquals("+1:05.00", TimeFormat.delta(65_000L));
+		assertEquals("-3:21.19", TimeFormat.delta(-201_190L));
+	}
 }

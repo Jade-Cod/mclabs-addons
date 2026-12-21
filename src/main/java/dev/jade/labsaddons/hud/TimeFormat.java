@@ -27,6 +27,26 @@ public final class TimeFormat {
 		return hours > 0 ? hours + "h " + minutes + "m" : minutes + "m";
 	}
 
+	/**
+	 * A stopwatch, {@code MM:SS.cc}, the way Clarkour prints its times. Truncated rather
+	 * than rounded, so it never shows a hundredth you haven't reached yet.
+	 */
+	public static String clock(long elapsedMs) {
+		long ms = Math.max(0L, elapsedMs);
+		return String.format(Locale.ROOT, "%02d:%02d.%02d", ms / 60_000L, ms / 1000L % 60L, ms / 10L % 100L);
+	}
+
+	/** A signed split delta: {@code +1.37}, {@code -0.84}, or {@code +1:05.00} from a minute up. */
+	public static String delta(long deltaMs) {
+		long abs = Math.abs(deltaMs);
+		// Under a hundredth prints as zero, and "-0.00" reads like a lead.
+		String sign = deltaMs <= -10L ? "-" : "+";
+		if (abs < 60_000L) {
+			return String.format(Locale.ROOT, "%s%d.%02d", sign, abs / 1000L, abs / 10L % 100L);
+		}
+		return String.format(Locale.ROOT, "%s%d:%02d.%02d", sign, abs / 60_000L, abs / 1000L % 60L, abs / 10L % 100L);
+	}
+
 	/** {@code Xd Yh} from a day up, {@code H:MM:SS} from an hour up, otherwise {@code M:SS}. */
 	public static String hms(long remainingMs) {
 		long totalSeconds = (Math.max(0L, remainingMs) + 999L) / 1000L;
