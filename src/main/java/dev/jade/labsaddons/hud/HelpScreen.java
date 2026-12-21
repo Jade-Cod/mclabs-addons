@@ -67,6 +67,7 @@ public class HelpScreen extends Screen {
 			{"Confiscations", "Arrests and bounty chests advance police prestige and Patrol bars live."},
 			{"Chat reactions", "Wins and runner-ups advance your Mastery bars live."},
 			{"Vote on all 7 sites", "Every ‘Vote registered!’ counts toward your daily 7."},
+			{"/clarkour tp", "Step on the start pad and the Clarkour widget races your best run of that course."},
 	};
 
 	private final Screen parent;

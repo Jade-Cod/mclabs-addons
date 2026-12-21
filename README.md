@@ -40,6 +40,7 @@ bobber's catch splash with any registered Minecraft sound (click-to-open dropdow
 | **Rented Items** | Everything you have taken through `/rent`: icon, name and time left, with a return reminder (title + sound) at 1–60 minutes left | the rented item's own lore; the extend and return chat lines; **`/rent return` re-syncs every rental** |
 | **Open Coinflips** | Every coinflip posted and not yet taken, with its id | the server's coinflip announcements |
 | **Coinflip Record** | What you have won, lost and wagered at coinflip | `/cf stats` once, then each result line |
+| **Clarkour** | How far through a Clarkour course you are (checkpoint, a notched bar, the run clock), how the run compares with your best on that course, the best finish still possible, and the next top 5 time to beat | "Starting a run!", the actionbar's `Checkpoint #n/N` and the finish line; the course and its top 5 come from the hologram over its start pad |
 
 Timers persist across relogs (absolute expiry in config) and display as `M:SS`,
 `H:MM:SS`, or `Xd Yh` for long durations. The **Dailies** and **Vote Reminder**
@@ -153,6 +154,38 @@ Everything updates **passively** from chat — you never have to run anything sp
 - **Coinflip** — **Open Coinflips** lists every flip posted and not yet taken.
   **Coinflip Record** is seeded by one `/cf stats` the first time you open the
   lobby and then keeps itself current from each result.
+- **Clarkour** shows up when you step on a course's start pad: the course, how many
+  checkpoints you've passed, the clock, and a bar with a notch per checkpoint. Finish
+  a run with every checkpoint seen and it becomes your best on that course. After
+  that, each run races it. At every checkpoint you get the gap to your best (green
+  ahead, red behind, plain within a tick), and once you're past your best's
+  time for the next checkpoint the gap turns red and counts up live, so you know to
+  restart early rather than late. A white tick on the bar shows where your best run
+  was at this moment. Bests are kept per course number, from the start hologram or
+  the "Teleporting to course" line. Switch the widget from **Bar** to **Splits** in
+  the HUD editor for a LiveSplit-style list instead: a row per checkpoint with your
+  time and the gap to your best, your best's times dimmed for the ones still ahead,
+  the current one highlighted, and a big timer that goes green or red with the run.
+  Courses with more than ten splits scroll to follow you, with the finish always in view.
+
+  Three lines underneath are there to help you decide whether to restart:
+  - **Best possible** is your finish if you match your best on every section left. Best
+    sections are kept from every run, including the ones you abandon. It goes red once
+    your best run is out of reach. Until you've done every section once it shows what you're
+    **On pace for** instead, a rough guess from your average so far.
+  - **To beat #n** is the next place above you in the top 5, read off the start hologram. It
+    goes red once this run can't get there.
+  - **CPn vs best** is the section you just did against your fastest one, gold when it's a new
+    fastest. When you finish it names your **biggest loss** instead.
+
+  Before a run, standing at the start pad shows your best, the time to beat, and the section
+  your best run has the **most to gain** in. A note plays at each checkpoint, high when
+  you're ahead of your best and low when you're behind (**Checkpoint Sound** in the HUD
+  editor turns it off).
+
+  Runs in practice mode are shown but never saved, and the widget says so. Turn practice
+  off and the next run counts again.
+  **Clear Clarkour Times** in the HUD editor forgets them all.
 - **Halloween Carnage** (until midnight Eastern on November 1) — every `/carnage`
   page is drawn as one screen with Today, Hunt, Shop, Leaders, Bestiary and Tags
   tabs; the Shop tab's ◀ ▶ switch between each stage's items. The Carnage widget
@@ -259,7 +292,8 @@ before the rename) is migrated on first launch and left in place as a backup.
   pit), `labwars/`, `mount/`, `personal/`, `bounty/`, `daily/` (dailies +
   vote reminders) and `carnage/` (the Halloween Carnage screen, tracker and
   widget; `CarnageKillTracker` credits Kill missions by pairing a death we caused
-  with the Carnage Points line only the killer gets). `chem/` holds the Chemtainer feature (`ChemtainerTracker`,
+  with the Carnage Points line only the killer gets), and `clarkour/` (runs, splits,
+  best sections and per-course bests, raced by its widget). `chem/` holds the Chemtainer feature (`ChemtainerTracker`,
   `ChemtainerReader`, `ChemtainerDepositCapture`, `ChemtainerHudObject`), the
   `ChemItems`/`ChemBaseItems` chem-identity helpers, and `ChemIcons`, the
   chemical → item-icon map shared by the booster, bounty, and Chemtainer widgets;
