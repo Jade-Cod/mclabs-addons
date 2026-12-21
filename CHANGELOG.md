@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.18.2] - 2026-12-20
+
+### Added
+- **A Clarkour widget that races you against your best run.** Step on a course's start pad and it shows the course, your checkpoint, the run clock and a bar with a notch per checkpoint. At every checkpoint you get the gap to your best run on that course, green when you're ahead and red when you're behind. Once you're late for the next checkpoint the gap counts up live, so you can restart early instead of finding out at the end. A white tick on the bar marks where your best run was at this moment. Each course keeps its own best.
+- **Pick between a bar and splits.** The **Bar** / **Splits** switch in the HUD editor swaps the bar for a LiveSplit-style list: a row per checkpoint with your time and the gap to your best, and a big timer underneath. Long courses scroll to follow you with the finish always in view, so all 81 checkpoints of Clarkour 100 fit.
+- **It tells you whether a run is still worth finishing.** **Best possible** is your finish if you match your fastest time on every section left. **To beat #3** is the next place above you in the course's top 5, read off the start hologram. Each turns red once this run can't get there any more. Until you've done every section once you get a rough **On pace for 38:20** instead.
+- **It shows where your time goes.** After each checkpoint you see how that section compared with your fastest ever, in gold when it's a new fastest. The finish names your biggest loss, and standing at a start pad shows the section your best run has the most to gain in. Fastest sections are kept from every run, including the ones you abandon.
+- **A sound at each checkpoint**, high when you're ahead of your best and low when you're behind. **Checkpoint Sound** in the HUD editor turns it off.
+- **Practice mode never counts.** Runs with `/clarkour practice` on are shown but not saved, and the widget says so. Disconnecting or leaving the parkour world drops the run you're on.
+
 ## [1.18.1] - 2026-10-10
 
 ### Added
@@ -292,6 +302,7 @@
 ### Added
 - Initial release: fish-bite indicator, Chum Bucket and booster timers, mini-event and Pit trackers, Lab Wars revenue boosters, rental mount and personal booster timers, and the draggable "HUD Studio" widget editor.
 
+[1.18.2]: https://github.com/Jade-Cod/mclabs-addons/releases/tag/v1.18.2
 [1.18.1]: https://github.com/Jade-Cod/mclabs-addons/releases/tag/v1.18.1
 [1.18.0]: https://github.com/Jade-Cod/mclabs-addons/releases/tag/v1.18.0
 [1.17.1]: https://github.com/Jade-Cod/mclabs-addons/releases/tag/v1.17.1
