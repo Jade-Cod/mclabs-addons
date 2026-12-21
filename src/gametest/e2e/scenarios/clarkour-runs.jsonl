@@ -1,0 +1,38 @@
+{"type": "note", "text": "Clarkour, from the 2026-11-09 captures of course #94, cut to three sections. A start hologram over the player names the course and lists its top 5, so the pad card shows before the first run. A fall restart, then a top 5 run sets the best; a slower second run races it. Every replayed line costs two ticks, and saved splits are rounded to the second, so the best run has only two checkpoint lines: its splits stay well under half a second however loaded the machine is. The final time is the server's. Then a practice run that would beat the best and must not be saved. Last, a course as long as Clarkour 100, whose checkpoint count doesn't match the best and so saves nothing."}
+{"type": "command", "command": "execute at @p run summon text_display ~ ~1 ~ {text:[{text:\"#94: Apple Picking\",color:\"gray\"},{text:\"\\n#1. first: 00:38.4\",color:\"gray\"},{text:\"\\n#2. second: 00:44.74\",color:\"gray\"},{text:\"\\n#3. third: 00:58.4\",color:\"gray\"},{text:\"\\n#4. fourth: 00:59.7\",color:\"gray\"},{text:\"\\n#5. fifth: 01:09.9\",color:\"gray\"},{text:\"\\nPractice mode: /clarkour practice\",color:\"gray\"}],tag:[\"e2e\"]}"}
+{"type": "wait", "ticks": 15}
+{"type": "screenshot", "name": "clarkour-pad"}
+{"type": "chat", "plain": "Clarkour » Starting a run!"}
+{"type": "actionbar", "plain": "You fell!"}
+{"type": "chat", "plain": "Clarkour » Starting a run!"}
+{"type": "actionbar", "plain": "Checkpoint #1/3"}
+{"type": "actionbar", "plain": "Checkpoint #2/3"}
+{"type": "chat", "plain": "Clarkour » You've earned 0.5 Event Points for completing this week's Clarkour course!"}
+{"type": "chat", "plain": "Clarkour » You have set a top 5 time! (00:49.45, #3)"}
+{"type": "wait", "ticks": 10}
+{"type": "screenshot", "name": "clarkour-new-pb"}
+{"type": "chat", "plain": "Clarkour » Starting a run!"}
+{"type": "wait", "ticks": 40}
+{"type": "screenshot", "name": "clarkour-behind-before-cp1"}
+{"type": "actionbar", "plain": "Checkpoint #1/3"}
+{"type": "actionbar", "plain": "Returning to checkpoint!"}
+{"type": "wait", "ticks": 10}
+{"type": "screenshot", "name": "clarkour-mid-run-1of3"}
+{"type": "actionbar", "plain": "Checkpoint #2/3"}
+{"type": "chat", "plain": "Clarkour » Finished in 04:10.64"}
+{"type": "wait", "ticks": 10}
+{"type": "screenshot", "name": "clarkour-slower-finish"}
+{"type": "chat", "plain": "Clarkour » Practice mode enabled. Run times will not be recorded. Use /clarkour save to save your location."}
+{"type": "chat", "plain": "Clarkour » Starting a run!"}
+{"type": "actionbar", "plain": "Checkpoint #1/3"}
+{"type": "actionbar", "plain": "Checkpoint #2/3"}
+{"type": "chat", "plain": "Clarkour » Finished in 00:30.00"}
+{"type": "wait", "ticks": 5}
+{"type": "screenshot", "name": "clarkour-practice"}
+{"type": "chat", "plain": "Clarkour » Practice mode disabled. Run times will now be recorded."}
+{"type": "chat", "plain": "Clarkour » Starting a run!"}
+{"type": "actionbar", "plain": "Checkpoint #40/81"}
+{"type": "wait", "ticks": 5}
+{"type": "screenshot", "name": "clarkour-81-checkpoints"}
+{"type": "command", "command": "kill @e[type=text_display,tag=e2e]"}
+{"type": "wait", "ticks": 5}

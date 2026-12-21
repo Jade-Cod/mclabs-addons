@@ -1,0 +1,26 @@
+{
+  "state": {
+    "state.json/clarkourBests": [
+      {
+        "course": 94,
+        "name": "Apple Picking",
+        "splitsMs": [
+          "0s",
+          "0s",
+          "49s"
+        ]
+      }
+    ],
+    "state.json/clarkourSections": [
+      {
+        "course": 94,
+        "bestMs": [
+          "0s",
+          "0s",
+          "49s"
+        ]
+      }
+    ]
+  },
+  "clicks": []
+}

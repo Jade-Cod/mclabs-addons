@@ -24,8 +24,9 @@ import java.util.concurrent.CopyOnWriteArrayList;
  */
 public class HudEditorGameTest implements FabricClientGameTest {
 	private static final int LEFT = 0;
-	private static final int DRAG_X = 40;
-	private static final int DRAG_Y = 25;
+	/** Up and left, or a big widget's resize handle ends up under the inspector's buttons. */
+	private static final int DRAG_X = -40;
+	private static final int DRAG_Y = -25;
 	/** Inside the editor's 6px snap reach. */
 	private static final int SNAP_NUDGE = 3;
 	private static final int NO_MODIFIERS = 0;
